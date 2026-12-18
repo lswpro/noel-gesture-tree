@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>NOËL 2026 · 粒子圣诞树</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<svg style="position:fixed;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="icpen" viewBox="0 0 24 24"><path d="M16 2q.8 5.8 6 6.5Q16.8 9 16 15q-.8-6-6-6.5Q15.2 8 16 2ZM3 20q1.5-6 8-8M8 21q1.4-3.9 5-5M2 13q1.9-2.3 4.7-3.2"/></symbol>
+<symbol id="ichand" viewBox="0 0 24 24"><path d="M7 14V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6.7a1.6 1.6 0 0 1 3.2 0V12 7a1.6 1.6 0 0 1 3.2 0v7a8 8 0 0 1-8 8C7 22 4.5 17 2 13a1.8 1.8 0 0 1 3-2z"/></symbol>
+<symbol id="icspark" viewBox="0 0 24 24"><path d="M9 4Q10 11 16 12Q10 13 9 20Q8 13 2 12Q8 11 9 4Z M18 2v6m-3-3h6m-2 10v6m-3-3h6"/></symbol>
+<symbol id="icsnow" viewBox="0 0 24 24"><path id="axis" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/><use href="#axis" transform="rotate(60 12 12)"/><use href="#axis" transform="rotate(120 12 12)"/></symbol>
+<symbol id="icfire" viewBox="0 0 24 24"><path d="M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4M8 2l.8 2M22 8l-2 .8M2 16l2-.8M16 22l-.8-2"/></symbol>
+<symbol id="icstar" viewBox="0 0 24 24"><path d="m15.5 2 2.1 4.4 4.9.7-3.5 3.5.8 4.9-4.3-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7zM7.5 11 2 16.5m6-1-5 5m10.5-3.5-4 4"/></symbol>
+<symbol id="iccolor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c3 0 3-2.3 2-3.5s-1.2-3.4 1.5-3.4H18a4 4 0 0 0 4-4C22 6 17.7 2 12 2z"/><g fill="currentColor" stroke="none"><circle cx="6.7" cy="12.6" r="1.4"/><circle cx="9" cy="7.8" r="1.4"/><circle cx="14" cy="6.7" r="1.4"/><circle cx="18" cy="10" r="1.4"/></g></symbol>
+<symbol id="icreset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7"/></symbol>
+<symbol id="icfull" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+<symbol id="icmusic" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17.7" rx="3" ry="2.3"/><ellipse cx="17" cy="15.7" rx="3" ry="2.3"/></symbol>
+<symbol id="ichelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 5 2.3q-2 1.2-2 2.7m0 3v.2"/></symbol>
+<symbol id="icx" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="icbottle" viewBox="0 0 24 24"><path d="M9 2h6l-.4 3H9.4zM8 5h8M9 5v3.2a7.2 7.2 0 1 0 6 0V5M8 8h8"/><path d="m12 11 .99 2.4L15.5 14.5l-2.51.97L12 18l-1-2.53-2.5-.97 2.5-1.1z" fill="currentColor" stroke-width=".6"/></symbol>
+<symbol id="icreverse" viewBox="0 0 24 24"><path d="m16 3 5 5-5 5m5-5H3m5 3-5 5 5 5m-5-5h18"/></symbol>
+</defs></svg>
+<main id="world" aria-label="深蓝雪夜中的三维粒子圣诞树，拖动旋转，滚轮缩放">
+
+
+<canvas id="night"></canvas><canvas id="fir"></canvas><canvas id="fx"></canvas>
+</main>
+<div id="wishTargets"></div>
+<div id="blessing" role="status" aria-live="polite"></div>
+<header>
+<div class="brand">
+<svg viewBox="0 0 44 50" aria-hidden="true"><g stroke="currentColor"><path d="M22 1 25 20 42 25 25 29 22 49 19 29 2 25 19 20Z"/><path d="m8 10 14 9 14-9-8 15 8 15-14-9-14 9 8-15Z"/><path fill="currentColor" d="m22 8 2 15 12 2-12 2-2 15-2-15-12-2 12-2Z"/></g></svg>
+<div><h1>NOËL<small>2026</small></h1><p>粒子圣诞树</p></div>
+</div>
+<nav aria-label="场景设置">
+<button class="glass wide" id="penOpen" title="拖尾设置 (T)" aria-label="拖尾设置" aria-expanded="false" aria-controls="penPanel"><svg><use href="#icpen"/></svg><span>拖尾</span></button>
+<button class="glass wide" id="snow" aria-label="切换雪量" title="切换雪量 (S)"><svg><use href="#icsnow"/></svg><span>轻雪</span></button>
+<button class="glass" id="music" title="音乐 (M)" aria-label="音乐" aria-pressed="false"><svg><use href="#icmusic"/><path id="mute" d="M3 2 21 22" stroke-width="2"/></svg></button>
+<button class="glass" id="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#icfull"/></svg></button>
+<button class="glass wide" id="how" aria-label="玩法说明" title="玩法说明 (?)"><svg><use href="#ichelp"/></svg><span>玩法</span></button>
+</nav>
+</header>
+<section id="penPanel" class="glass" aria-labelledby="penTitle" hidden>
+ <div class="penHead">
+  <h2 id="penTitle"><svg aria-hidden="true"><use href="#icpen"/></svg>星光笔</h2>
+  <button id="penClose" class="round" aria-label="收起拖尾设置"><svg><use href="#icx"/></svg></button>
+ </div>
+ <label for="trailLength">拖尾长度<output id="lengthValue" for="trailLength">1600 像素</output></label>
+ <input id="trailLength" type="range" min="0" max="6000" step="50" value="1600">
+ <label for="trailDuration">显示时间<output id="timeValue" for="trailDuration">1.6 秒</output></label>
+ <input id="trailDuration" type="range" min="0.2" max="10" step="0.1" value="1.6">
+ <label for="penGain">食指灵敏度<output id="penGainValue" for="penGain">120%</output></label>
+ <input id="penGain" type="range" min="85" max="180" step="5" value="120">
+ <p>移动食指或鼠标即可试画。光点超出长度或时间后消失。</p>
+ <div class="penBottom"><button id="eraseInk">清空笔迹</button><button id="penReset">恢复默认</button></div>
+</section>
+
+<div id="score" class="glass" hidden><svg><use href="#icstar"/></svg><b>0 / 5</b><hr><span>30 秒</span></div>
+<div id="toast" class="glass" role="status"></div>
+<section id="camWrap" class="glass" hidden>
+<div id="feed"><video playsinline muted id="cam"></video><canvas id="handCanvas" width="640" height="480"></canvas></div>
+<div id="camGesture">等待手势</div>
+<label class="sensitivity" for="gain">食指灵敏度 <output id="readout" for="gain">120%</output></label>
+<input type="range" id="gain" min="85" max="180" step="5" value="120" aria-label="食指灵敏度"><button id="reversePan" title="反转左右旋转方向" aria-pressed="false"><svg><use href="#icreverse"/></svg>左右换向</button>
+<button id="closeCam" aria-label="关闭摄像头"><svg><use href="#icx"/></svg></button>
+</section>
+<footer id="bar">
+<div id="dock" role="group" aria-label="互动控制">
+<button id="start"><svg><use href="#ichand"/></svg><span>开启手势</span></button>
+<button id="toggle" title="散开或聚合 (空格)"><svg><use href="#icspark"/></svg><span>散开</span></button>
+<button id="makeWish" title="许愿" aria-label="许愿" aria-pressed="false"><svg><use href="#icbottle"/></svg><span>许愿</span></button>
+<button id="color" title="切换树灯配色 (C)"><svg><use href="#iccolor"/></svg><span>换色</span></button>
+<button id="fire" title="烟花 (V)"><svg><use href="#icfire"/></svg><span>烟花</span></button>
+<button id="catch" title="接星星 (G)" aria-pressed="false"><svg><use href="#icstar"/></svg><span>接星星</span></button>
+<div class="sep"></div>
+<button id="reset" title="恢复视角与树形 (R)" aria-label="恢复视角与树形"><svg><use href="#icreset"/></svg></button>
+</div>
+<div id="wishStatus" role="status" hidden></div>
+<div id="tip">拖动旋转<i>·</i>滚轮缩放<i>·</i>点击夜空放烟花</div>
+</footer>
+<dialog id="wishPanel" aria-label="许愿瓶">
+<button class="round" type="button" id="capWish" aria-label="关闭许愿瓶"><svg><use href="#icx"/></svg></button>
+<section id="bottleStage">
+<h2>许愿瓶</h2>
+<button id="uncork" type="button" aria-label="点击许愿瓶，写下心愿"><canvas width="760" height="760" id="largeBottle" aria-hidden="true"></canvas><span>点击许愿瓶，写下心愿</span></button>
+</section>
+<form id="wishForm" hidden autocomplete="off">
+<svg aria-hidden="true"><use href="#icbottle"/></svg>
+<h2 id="wishHeading">写下你的愿望</h2>
+<div id="wishesList"></div>
+<div id="countline"><button id="another" type="button">＋ 再写一个</button><span>仅当前页面可见，刷新后清除</span></div>
+<button id="hang" type="submit" disabled>挂到树上</button>
+</form>
+</dialog>
+<dialog id="help" class="glass">
+<button id="closeHelp" class="round" aria-label="关闭"><svg><use href="#icx"/></svg></button>
+<h2><svg><use href="#icspark"/></svg>雪夜玩法</h2>
+<dl>
+<dt>左右、上下移手</dt><dd>左右旋转、上下移动粒子</dd>
+<dt>张开手掌 / 握拳</dt><dd>散成星河 / 聚回圣诞树</dd>
+<dt>拇指食指捏合</dt><dd>激起一圈星光</dd>
+<dt>伸出食指</dt><dd>在空中画星光</dd>
+<dt>比出 V 手势</dt><dd>绽放烟花</dd>
+<dt>许愿</dt><dd>点瓶子，可一次挂多个愿望</dd>
+<dt>接星星</dt><dd>用指尖或鼠标碰到 5 颗星</dd>
+<dt>拖动 / 滚轮</dt><dd>调整视角 / 缩放</dd>
+<dt>点树身 / 点夜空</dt><dd>星光脉冲 / 烟花</dd>
+</dl>
+<p>挂瓶后，张掌让瓶子化作星尘，握拳让星尘变成礼物。点击礼物收下祝福。每个愿望只触发一次。可以逐个拆开礼物，也可用「散开」「聚合」完成。</p>
+<p>用食指在骨架窗口的虚线框里移动，就能画满整个屏幕。点击右上角「拖尾」或按 T，设置光迹长度与显示时间。调高「食指灵敏度」可以用更小的动作画满屏幕。骨架窗口的「左右换向」可以反转旋转方向。</p>
+<p>摄像头仅在开启手势后使用。识别模型需要联网加载，画面在本机处理。</p>
+</dialog>
+<script src="src/app.js"></script>
+</body>
+</html>

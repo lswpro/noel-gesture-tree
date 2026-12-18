@@ -1,0 +1,17 @@
+{
+  "name": "noel-gesture-tree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A particle Christmas tree controlled by a webcam, mouse or keyboard.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "dev": "node scripts/serve.cjs",
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/build.cjs --check",
+    "test": "node --check src/app.js && node --test tests/project.test.cjs"
+  }
+}
